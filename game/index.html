@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Twin Lantern Atelier — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>The Twin Lantern Atelier</h1>
+        <p id="chapter-line">Spot the difference · six painted hunts</p>
+      </div>
+    </div>
+    <div id="hud" aria-live="polite">
+      <div class="hud-box" id="hud-left-box">
+        <span class="hud-num" id="hud-left">8</span>
+        <span class="hud-label">still to find</span>
+      </div>
+      <div class="hud-box">
+        <span class="hud-num" id="hud-time">3:30</span>
+        <span class="hud-label">time left</span>
+      </div>
+      <div class="hud-box">
+        <span class="hud-num" id="hud-score">0</span>
+        <span class="hud-label">score</span>
+      </div>
+      <div class="hud-box">
+        <span class="hud-num" id="hud-streak">×1</span>
+        <span class="hud-label">streak</span>
+      </div>
+    </div>
+    <nav id="tools">
+      <button id="btn-hint" type="button">Hint <b id="hint-count">3</b></button>
+      <button id="btn-lens" type="button" aria-pressed="false">Lens</button>
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-map" type="button">Chapters</button>
+      <button id="btn-sound" type="button">Sound on</button>
+    </nav>
+  </header>
+
+  <section id="progress-row">
+    <div id="progress-dots" aria-label="Differences found"></div>
+    <p id="message">Click a difference on either picture. Wrong clicks cost 5 seconds.</p>
+    <div id="time-bar"><div id="time-fill"></div></div>
+  </section>
+
+  <section id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag">Original</span></figcaption>
+      <canvas id="panel-a" width="560" height="420" tabindex="0"
+        aria-label="Original picture. Use arrow keys and Enter to mark a difference."></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag twin">The twin</span></figcaption>
+      <canvas id="panel-b" width="560" height="420" tabindex="0"
+        aria-label="Altered twin picture. Use arrow keys and Enter to mark a difference."></canvas>
+    </figure>
+    <canvas id="lens" width="190" height="190" hidden></canvas>
+  </section>
+
+  <footer id="footbar">
+    <span>Mouse: click either twin</span>
+    <span>Keyboard: arrows move the ring, Enter marks, H hint, L lens, P pause</span>
+    <span id="mistakes">Mistakes: 0</span>
+  </footer>
+
+  <section id="overlay" hidden>
+    <div id="overlay-card">
+      <h2 id="overlay-title">Chapters</h2>
+      <p id="overlay-sub"></p>
+      <div id="chapter-grid"></div>
+      <div id="overlay-actions"></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
